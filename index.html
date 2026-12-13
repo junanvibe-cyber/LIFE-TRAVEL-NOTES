@@ -986,16 +986,19 @@ DM 열려 있어요.</p>
       }
 
       const items = filter === 'ALL' ? ALBUMS : ALBUMS.filter(a => a.cat === filter);
-      albumGrid.innerHTML = items.map(album => `
+      albumGrid.innerHTML = items.map(album => {
+        const meta = album.id === 'piano-playlist' ? '20 TRACKS' : album.photos.length + ' PHOTOS';
+        return `
           <button class="album-card" data-id="${album.id}">
             <div class="album-thumb-wrap">
               <img src="${album.cover}" alt="${album.title}" loading="lazy" />
               <span class="album-cat">${album.cat}</span>
             </div>
             <div class="album-title">${album.title}</div>
-            <div class="album-meta">${album.date} · ${album.photos.length} PHOTOS</div>
+            <div class="album-meta">${album.date} · ${meta}</div>
           </button>
-        `).join('');
+        `;
+      }).join('');
 
       document.querySelectorAll('.album-card').forEach(btn => {
         btn.addEventListener('click', () => openAlbum(btn.dataset.id));
