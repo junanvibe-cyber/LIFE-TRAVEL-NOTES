@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>junanvibe archives</title>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('fonts/montserrat-400.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('fonts/montserrat-600.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('fonts/montserrat-700.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #666666;
+      --border: #e5e5e5;
+      --red: #e60000;
+      --surface: #f7f7f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Montserrat', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    }
+
+    /* Top Cobrasnake-style Red Announcement Bar */
+    .ticker {
+      background: var(--red);
+      color: #ffffff;
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 36px;
+      position: relative;
+    }
+
+    .ticker.hidden {
+      display: none;
+    }
+
+    .ticker-close {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* Header & Wordmark */
+    header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 20px 14px;
+      text-align: center;
+    }
+
+    .logo-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .logo-wordmark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+    }
+
+    .logo-main {
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      font-size: clamp(34px, 9vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #111111;
+    }
+
+    .logo-sub {
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      font-size: clamp(10px, 2.4vw, 13px);
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #666666;
+      padding-left: 0.34em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      margin-top: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 5px 2px;
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--red);
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--red);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 20px 0;
+    }
+
+    /* 3-Column Home Grid (2-col on mobile) */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 18px;
+    }
+
+    @media (max-width: 680px) {
+      header {
+        padding: 16px 14px 10px;
+      }
+      main {
+        padding: 16px 14px 0;
+      }
+      .album-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+      }
+    }
+
+    .album-card {
+      cursor: pointer;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .album-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--surface);
+      position: relative;
+    }
+
+    .album-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .album-card:hover .album-thumb-wrap img {
+      transform: scale(1.03);
+    }
+
+    .album-cat {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(17, 17, 17, 0.85);
+      color: #ffffff;
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+    }
+
+    .album-title {
+      margin: 9px 0 3px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+    }
+
+    .album-meta {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Album Detail View — Freeform Mixed-Ratio Masonry */
+    .detail-view {
+      display: none;
+    }
+
+    .detail-view.open {
+      display: block;
+    }
+
+    .detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn {
+      background: var(--fg);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background: var(--red);
+    }
+
+    .detail-tag {
+      font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .detail-header {
+      margin-bottom: 24px;
+      max-width: 720px;
+    }
+
+    .detail-title {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .detail-note {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #333333;
+      white-space: pre-line;
+    }
+
+    /* CSS Multi-Column Masonry: preserves natural portrait/landscape/tall ratios */
+    .masonry {
+      column-count: 3;
+      column-gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .masonry {
+        column-count: 2;
+        column-gap: 10px;
+      }
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 14px;
+      cursor: zoom-in;
+      background: var(--surface);
+      position: relative;
+    }
+
+    @media (max-width: 680px) {
+      .masonry-item {
+        margin-bottom: 10px;
+      }
+    }
+
+    .masonry-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .masonry-caption {
+      padding: 6px 2px 2px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg);
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    }
+
+
+    /* Static clickable playlist tracklist inside piano-playlist album */
+    .playlist-extra {
+      margin-top: 28px;
+      border-top: 2px solid var(--fg);
+      padding-top: 16px;
+    }
+
+    .playlist-extra-head {
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .pl-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--fg);
+      transition: background 0.15s;
+    }
+
+    .pl-row:hover {
+      background: var(--surface);
+    }
+
+    .pl-num {
+      font-family: 'Montserrat', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      width: 24px;
+      flex-shrink: 0;
+    }
+
+    .pl-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pl-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fg);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pl-artist {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pl-play {
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+
+    /* About View */
+    .about-view {
+      display: none;
+      max-width: 640px;
+      margin: 18px auto 30px;
+      padding: 24px;
+      border: 2px solid var(--fg);
+      background: #ffffff;
+    }
+
+    .about-view.open {
+      display: block;
+    }
+
+    .about-view h2 {
+      margin: 0 0 12px;
+      font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .about-bio {
+      font-size: 16px;
+      line-height: 1.75;
+      margin: 0 0 20px;
+      white-space: pre-line;
+    }
+
+    .about-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      padding: 10px 16px;
+      background: var(--fg);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-link.outline {
+      background: #ffffff;
+      color: var(--fg);
+      border: 1.5px solid var(--fg);
+    }
+
+    .btn-link:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 84vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      right: 16px;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 32px;
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #ffffff;
+      font-size: 28px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .lb-prev { left: 10px; }
+    .lb-next { right: 10px; }
+
+    /* Footer */
+    footer {
+      max-width: 1180px;
+      margin: 48px auto 0;
+      padding: 18px 20px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--fg);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ticker" id="ticker">
+    JUNANVIBE · LIFE · TRAVEL · NOTES · @JUNANVIBE
+    <button class="ticker-close" id="tickerClose" aria-label="Close">×</button>
+  </div>
+
+  <header>
+    <button class="logo-btn" id="logoHome" aria-label="junanvibe home">
+      <span class="logo-wordmark">
+        <span class="logo-main">junanvibe</span>
+        <span class="logo-sub">LIFE · TRAVEL · NOTES</span>
+      </span>
+    </button>
+
+    <nav id="navBar">
+      <button class="nav-btn active" data-filter="ALL">ALL</button>
+      <button class="nav-btn" data-filter="SEOUL, MY VIEW">SEOUL, MY VIEW</button>
+      <button class="nav-btn" data-filter="SNS NOTES">SNS NOTES</button>
+      <button class="nav-btn" data-filter="PLAYLISTS">PLAYLISTS</button>
+      <button class="nav-btn" data-filter="ABOUT">ABOUT</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home 3-col Grid -->
+    <section class="album-grid" id="albumGrid"></section>
+
+    <!-- Album Detail View (Mixed-ratio Masonry) -->
+    <section class="detail-view" id="detailView">
+      <div class="detail-topbar">
+        <button class="back-btn" id="backBtn">← BACK TO ARCHIVES</button>
+        <div class="detail-actions">
+          <span class="detail-tag" id="detailTag"></span>
+        </div>
+      </div>
+      <div class="detail-header" id="detailHeader">
+        <h1 class="detail-title" id="detailTitle"></h1>
+        <p class="detail-note" id="detailNote"></p>
+      </div>
+      <div class="masonry" id="masonryGrid"></div>
+      <div class="playlist-extra" id="playlistExtra" hidden>
+        <p class="playlist-extra-head">TAP ANY TRACK TO LISTEN ON YOUTUBE MUSIC</p>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=39JI0Lf69o0">
+          <span class="pl-num">01</span>
+          <span class="pl-info">
+            <span class="pl-title">Where's My Umbrella</span>
+            <span class="pl-artist">Franz Gordon</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=L8EaJYQZ6pE">
+          <span class="pl-num">02</span>
+          <span class="pl-info">
+            <span class="pl-title">Red Tea</span>
+            <span class="pl-artist">Franz Gordon</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=0-nzl3nG-7M">
+          <span class="pl-num">03</span>
+          <span class="pl-info">
+            <span class="pl-title">By Nightfall</span>
+            <span class="pl-artist">Gavin Luke</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=6PwIXqifhXE">
+          <span class="pl-num">04</span>
+          <span class="pl-info">
+            <span class="pl-title">Goodbye Is Not the End</span>
+            <span class="pl-artist">Johannes Bornlöf</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=rLjDfNrVzMY">
+          <span class="pl-num">05</span>
+          <span class="pl-info">
+            <span class="pl-title">The English Affair</span>
+            <span class="pl-artist">Howard Harper-Barnes</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=-EsA6CrvKhc">
+          <span class="pl-num">06</span>
+          <span class="pl-info">
+            <span class="pl-title">We'll Meet Again</span>
+            <span class="pl-artist">Jeremy Blake</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=jPkTHqF5jck">
+          <span class="pl-num">07</span>
+          <span class="pl-info">
+            <span class="pl-title">Gray</span>
+            <span class="pl-artist">Ever So Blue</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=zIKS_U5lRL0">
+          <span class="pl-num">08</span>
+          <span class="pl-info">
+            <span class="pl-title">Dismantle</span>
+            <span class="pl-artist">Peter Sandberg</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=H2kP2JGEw7s">
+          <span class="pl-num">09</span>
+          <span class="pl-info">
+            <span class="pl-title">Sleeping Lotus</span>
+            <span class="pl-artist">Joep Beving</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=jgBm4d7vPQY">
+          <span class="pl-num">10</span>
+          <span class="pl-info">
+            <span class="pl-title">I'll Remember You</span>
+            <span class="pl-artist">Jeremy Blake</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=0kYc55bXJFI">
+          <span class="pl-num">11</span>
+          <span class="pl-info">
+            <span class="pl-title">Near Light</span>
+            <span class="pl-artist">Ólafur Arnalds</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=9R1vOdO0Gwk">
+          <span class="pl-num">12</span>
+          <span class="pl-info">
+            <span class="pl-title">Eden</span>
+            <span class="pl-artist">Hania Rani</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=gArIvTJdrEc">
+          <span class="pl-num">13</span>
+          <span class="pl-info">
+            <span class="pl-title">Bluebird (Solo Piano Version)</span>
+            <span class="pl-artist">Alexis Ffrench</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=VUCI-1vIbUo">
+          <span class="pl-num">14</span>
+          <span class="pl-info">
+            <span class="pl-title">Nuvole Bianche</span>
+            <span class="pl-artist">Ludovico Einaudi</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=Zx6gr_Ch9x8">
+          <span class="pl-num">15</span>
+          <span class="pl-info">
+            <span class="pl-title">Opus 23</span>
+            <span class="pl-artist">Dustin O'Halloran</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=fsDZqNLBfNo">
+          <span class="pl-num">16</span>
+          <span class="pl-info">
+            <span class="pl-title">Rue des trois frères</span>
+            <span class="pl-artist">Fabrizio Paterlini</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=OGPesu-zP-Y">
+          <span class="pl-num">17</span>
+          <span class="pl-info">
+            <span class="pl-title">Stay in the Dark</span>
+            <span class="pl-artist">Lambert</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=srAfMIuBlgs">
+          <span class="pl-num">18</span>
+          <span class="pl-info">
+            <span class="pl-title">Prelude in D Major</span>
+            <span class="pl-artist">Chad Lawson</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=hjGA3aAjf70">
+          <span class="pl-num">19</span>
+          <span class="pl-info">
+            <span class="pl-title">Fracture</span>
+            <span class="pl-artist">Stephan Moccio</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+        <a class="pl-row" href="https://music.youtube.com/watch?v=7maJOI3QMu0">
+          <span class="pl-num">20</span>
+          <span class="pl-info">
+            <span class="pl-title">River Flows In You</span>
+            <span class="pl-artist">Yiruma (이루마)</span>
+          </span>
+          <span class="pl-play">▶ YouTube Music</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- About View -->
+    <section class="about-view" id="aboutView">
+      <h2>@junanvibe · Seoul</h2>
+      <p class="about-bio">서울 산책, 사람 이야기, 가끔 SNS 메모.
+요즘은 AI 비서 피클이랑 같이 노는 중입니다.
+
+DM 열려 있어요.</p>
+      <div class="about-links">
+        <a class="btn-link" href="https://www.instagram.com/junanvibe/">Instagram @junanvibe</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© junanvibe · LIFE · TRAVEL · NOTES</span>
+    <a href="https://www.instagram.com/junanvibe/">Instagram @junanvibe</a>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <img id="lbImg" src="" alt="" />
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script>
+    const ALBUMS = [
+      {
+        id: 'luminous-holiday-2026',
+        cat: 'SEOUL, MY VIEW',
+        title: 'Luminous Club · Holiday Gathering',
+        date: '2026.12 · JW MARRIOTT SEOUL',
+        cover: 'img/luminous-holiday-01.jpg',
+        note: '2026년 12월, JW 메리어트 서울에서 열린 Luminous Club 홀리데이 개더링.',
+        photos: [
+          { src: 'img/luminous-holiday-01.jpg', cap: '01 · holiday cake' },
+          { src: 'img/luminous-holiday-02.jpg', cap: '02 · cheers' },
+          { src: 'img/luminous-holiday-03.jpg', cap: '03 · gathering' },
+          { src: 'img/luminous-holiday-04.jpg', cap: '04 · moment' },
+          { src: 'img/luminous-holiday-05.jpg', cap: '05 · mood' },
+          { src: 'img/luminous-holiday-06.jpg', cap: '06 · portrait' },
+          { src: 'img/luminous-holiday-07.jpg', cap: '07 · smile' },
+          { src: 'img/luminous-holiday-08.jpg', cap: '08 · detail' },
+          { src: 'img/luminous-holiday-09.jpg', cap: '09 · toast' },
+          { src: 'img/luminous-holiday-10.jpg', cap: '10 · night' }
+        ]
+      },
+      {
+        id: 'night-flash-2026',
+        cat: 'SEOUL, MY VIEW',
+        title: '밤 산책 · 플래시',
+        date: '2026.12 · NIGHT FLASH',
+        cover: 'img/nightwalk-01.jpg',
+        note: '2026년 12월, 밤 골목에서 터뜨린 플래시 컷들.',
+        photos: [
+          { src: 'img/nightwalk-01.jpg', cap: '01 · alley flash' },
+          { src: 'img/nightwalk-03.jpg', cap: '02 · duo flash' },
+          { src: 'img/nightwalk-04.jpg', cap: '03 · midnight' },
+          { src: 'img/nightwalk-05.jpg', cap: '04 · walk' }
+        ]
+      },
+      {
+        id: 'hannam-nov-2026',
+        cat: 'SEOUL, MY VIEW',
+        title: '한남동, 강변북로, 11월의 하늘',
+        date: '2026.11 · HANNAM & GANGBYEON',
+        cover: 'img/hannam-01-daesagwan.jpg',
+        note: '2026년 11월, 한남동 골목에서 강변북로를 지나 밤하늘까지 이어진 시선들.',
+        photos: [
+          { src: 'img/hannam-01-daesagwan.jpg', cap: '01 · 대사관로 오후' },
+          { src: 'img/hannam-05-sunset.jpg', cap: '02 · 강변북로 노을' },
+          { src: 'img/hannam-03-ginkgo.jpg', cap: '03 · 11월의 은행나무' },
+          { src: 'img/hannam-04-gangbyeon.jpg', cap: '04 · 해 질 녘 도로' },
+          { src: 'img/hannam-02-street.jpg', cap: '05 · 한남동 거리' },
+          { src: 'img/hannam-06-tunnel.jpg', cap: '06 · 터널 속 잔상' },
+          { src: 'img/hannam-07-moon.jpg', cap: '07 · 밤하늘 초승달' }
+        ]
+      },
+      {
+        id: 'haengbok-2026',
+        cat: 'SEOUL, MY VIEW',
+        title: '행복작당 2026 · 북촌 한옥',
+        date: '2026.10.28 · BUKCHON',
+        cover: 'img/haengbok-18-table.jpg',
+        note: '2026년 10월 28일, 북촌 한옥에서 열린 행복작당 2026 전시 나들이. with 치유 (@cheeuisrumi)',
+        photos: [
+          { src: 'img/haengbok-01-hanok.jpg', cap: '01 · 북촌 한옥 마당' },
+          { src: 'img/haengbok-11-sunlight.jpg', cap: '02 · 한옥 창가의 빛' },
+          { src: 'img/haengbok-12-glass.jpg', cap: '03 · 유리 큐브 & USM' },
+          { src: 'img/haengbok-02-pine.jpg', cap: '04 · 소나무 아래' },
+          { src: 'img/haengbok-14-roof.jpg', cap: '05 · 기와와 오후 그림자' },
+          { src: 'img/haengbok-13-sofa.jpg', cap: '06 · 서까래 아래 쇼파' },
+          { src: 'img/haengbok-03-usm.jpg', cap: '07 · USM & 수석' },
+          { src: 'img/haengbok-19-chairs.jpg', cap: '08 · 자갈 위 체어' },
+          { src: 'img/haengbok-15-chime.jpg', cap: '09 · 바람과 단풍' },
+          { src: 'img/haengbok-05-alley.jpg', cap: '10 · 북촌 골목길' },
+          { src: 'img/haengbok-16-garden.jpg', cap: '11 · 돌확 정원' },
+          { src: 'img/haengbok-04-hanji.jpg', cap: '12 · 한지 전시실' },
+          { src: 'img/haengbok-17-ivy.jpg', cap: '13 · 담장 붉은 잎' },
+          { src: 'img/haengbok-06-lappia.jpg', cap: '14 · 골목 산책' },
+          { src: 'img/haengbok-09-selfie.jpg', cap: '15 · 아티스트 베이커리' },
+          { src: 'img/haengbok-18-table.jpg', cap: '16 · 와인과 핫초코' },
+          { src: 'img/haengbok-07-bakery.jpg', cap: '17 · 테라스' },
+          { src: 'img/haengbok-10-wine.jpg', cap: '18 · 밤의 한 잔' },
+          { src: 'img/haengbok-08-closed.jpg', cap: '19 · we\'re closed' }
+        ]
+      },
+      {
+        id: 'everybarre-2026',
+        cat: 'SEOUL, MY VIEW',
+        title: '에블바레 가을 엉덩회',
+        date: '2026.10.18 · @EVERY_BARRE',
+        cover: 'img/everybarre-00-ribbon.jpg',
+        note: '2026년 10월 18일, 에블바레(@every_barre)에서 주최한 가을 엉덩회 모임 스케치.',
+        photos: [
+          { src: 'img/everybarre-00-ribbon.jpg', cap: '00 · 에블바레 가을 엉덩회' },
+          { src: 'img/everybarre-02-trio.jpg', cap: '01 · red & black' },
+          { src: 'img/everybarre-01-group.jpg', cap: '02 · 가을 엉덩회 단체' },
+          { src: 'img/everybarre-03-duo.jpg', cap: '03 · backstage laugh' },
+          { src: 'img/everybarre-06-solo.jpg', cap: '04 · flash portrait' },
+          { src: 'img/everybarre-04-props.jpg', cap: '05 · mood' },
+          { src: 'img/everybarre-05-five.jpg', cap: '06 · crew' },
+          { src: 'img/everybarre-07-banner.jpg', cap: '07 · every_barre' },
+          { src: 'img/everybarre-08-crew.jpg', cap: '08 · group flash' }
+        ]
+      },
+      {
+        id: 'luminous-2026',
+        cat: 'SEOUL, MY VIEW',
+        title: '루미너스 쥬얼리 프라이빗 뷰',
+        date: '2026.10.15 · @LUMINOUS.1968',
+        cover: 'img/luminous-06.jpg',
+        note: '2026년 10월 15일, 루미너스(@luminous.1968) 프라이빗 뷰에서 담은 인물과 순간들.',
+        photos: [
+          { src: 'img/luminous-01.jpg', cap: '01 · private view' },
+          { src: 'img/luminous-02.jpg', cap: '02 · portrait' },
+          { src: 'img/luminous-06.jpg', cap: '03 · loupe & stone' },
+          { src: 'img/luminous-03.jpg', cap: '04 · candid' },
+          { src: 'img/luminous-09.jpg', cap: '05 · diamond' },
+          { src: 'img/luminous-04.jpg', cap: '06 · together' },
+          { src: 'img/luminous-08.jpg', cap: '07 · focus' },
+          { src: 'img/luminous-05.jpg', cap: '08 · portrait' },
+          { src: 'img/luminous-10.jpg', cap: '09 · smile' },
+          { src: 'img/luminous-12.jpg', cap: '10 · portrait' },
+          { src: 'img/luminous-13.jpg', cap: '11 · detail' },
+          { src: 'img/luminous-11.jpg', cap: '12 · close up' },
+          { src: 'img/luminous-14.jpg', cap: '13 · detail' },
+          { src: 'img/luminous-07.jpg', cap: '14 · resting' }
+        ]
+      },
+      {
+        id: 'monsterzym-2026',
+        cat: 'SEOUL, MY VIEW',
+        title: '월드 오브 몬스터짐 아시안 챔피언십',
+        date: '2026.08.23 · MONSTERZYM',
+        cover: 'img/monsterzym-06-stage-blue.jpg',
+        note: '2026년 8월 23일, 몬스터짐에서 주최한 월드 오브 몬스터짐 아시안 챔피언십 현장.',
+        photos: [
+          { src: 'img/monsterzym-01-booth.jpg', cap: '01 · NUTRIFONS booth' },
+          { src: 'img/monsterzym-02-stage-trio1.jpg', cap: '02 · stage' },
+          { src: 'img/monsterzym-03-stage-089.jpg', cap: '03 · #089' },
+          { src: 'img/monsterzym-04-stage-112.jpg', cap: '04 · #112' },
+          { src: 'img/monsterzym-05-stage-trio2.jpg', cap: '05 · stage lineup' },
+          { src: 'img/monsterzym-06-stage-blue.jpg', cap: '06 · stage solo' },
+          { src: 'img/monsterzym-07-procard.jpg', cap: '07 · IFBB PRO CARD' },
+          { src: 'img/monsterzym-08-overall.jpg', cap: '08 · #078 OVERALL' },
+          { src: 'img/monsterzym-09-backdrop.jpg', cap: '09 · ASIAN CHAMPIONSHIP' },
+          { src: 'img/monsterzym-10-duo.jpg', cap: '10 · NUTRIFONS' },
+          { src: 'img/monsterzym-11-vip.jpg', cap: '11 · VIP' },
+          { src: 'img/monsterzym-12-crew.jpg', cap: '12 · crew' }
+        ]
+      },
+      {
+        id: 'piano-playlist',
+        cat: 'PLAYLISTS',
+        title: '요즘 듣는 잔잔한 피아노 20선',
+        date: '2026.12 · CURATION',
+        cover: 'img/piano-tall.jpg',
+        note: 'Jeremy Blake, Franz Gordon 결의 잔잔한 피아노·네오클래식 20곡. 작업할 때나 밤 드라이브할 때 틀어두기 좋은 리스트.',
+        photos: [
+          { src: 'img/piano-tall.jpg', cap: '20-TRACK LIST · STORY' }
+        ]
+      }
+    ];
+
+    const albumGrid = document.getElementById('albumGrid');
+    const detailView = document.getElementById('detailView');
+    const aboutView = document.getElementById('aboutView');
+    const detailTag = document.getElementById('detailTag');
+    const masonryGrid = document.getElementById('masonryGrid');
+    const navBtns = document.querySelectorAll('.nav-btn');
+
+    let currentFilter = 'ALL';
+    let currentPhotos = [];
+    let lbIndex = 0;
+
+    function renderGrid(filter) {
+      currentFilter = filter;
+      detailView.classList.remove('open');
+      aboutView.classList.remove('open');
+      albumGrid.style.display = '';
+
+      if (filter === 'ABOUT') {
+        albumGrid.style.display = 'none';
+        aboutView.classList.add('open');
+        return;
+      }
+
+      const items = filter === 'ALL' ? ALBUMS : ALBUMS.filter(a => a.cat === filter);
+      albumGrid.innerHTML = items.map(album => `
+          <button class="album-card" data-id="${album.id}">
+            <div class="album-thumb-wrap">
+              <img src="${album.cover}" alt="${album.title}" loading="lazy" />
+              <span class="album-cat">${album.cat}</span>
+            </div>
+            <div class="album-title">${album.title}</div>
+            <div class="album-meta">${album.date} · ${album.photos.length} PHOTOS</div>
+          </button>
+        `).join('');
+
+      document.querySelectorAll('.album-card').forEach(btn => {
+        btn.addEventListener('click', () => openAlbum(btn.dataset.id));
+      });
+    }
+
+    function openAlbum(id) {
+      const album = ALBUMS.find(a => a.id === id);
+      if (!album) return;
+      detailTag.textContent = `${album.cat} · ${album.date}`;
+      document.getElementById('detailTitle').textContent = album.title;
+      document.getElementById('detailNote').textContent = album.note;
+      document.getElementById('playlistExtra').hidden = (album.id !== 'piano-playlist');
+
+      currentPhotos = album.photos;
+      albumGrid.style.display = 'none';
+      aboutView.classList.remove('open');
+      detailView.classList.add('open');
+
+      masonryGrid.innerHTML = album.photos.map((p, pos) => `
+          <div class="masonry-item" data-pos="${pos}">
+            <img src="${p.src}" alt="${p.cap}" loading="lazy" />
+            <div class="masonry-caption">${p.cap}</div>
+          </div>
+        `).join('');
+
+      masonryGrid.querySelectorAll('.masonry-item').forEach(el => {
+        el.addEventListener('click', () => openLightbox(Number(el.dataset.pos)));
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+
+    function openLightbox(idx) {
+      lbIndex = idx;
+      lbImg.src = currentPhotos[lbIndex].src;
+      lbImg.alt = currentPhotos[lbIndex].cap;
+      lightbox.classList.add('open');
+    }
+
+    function stepLightbox(delta) {
+      lbIndex = (lbIndex + delta + currentPhotos.length) % currentPhotos.length;
+      lbImg.src = currentPhotos[lbIndex].src;
+      lbImg.alt = currentPhotos[lbIndex].cap;
+    }
+
+    document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.remove('open'));
+    document.getElementById('lbPrev').addEventListener('click', () => stepLightbox(-1));
+    document.getElementById('lbNext').addEventListener('click', () => stepLightbox(1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      renderGrid(currentFilter);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('logoHome').addEventListener('click', () => {
+      navBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'ALL'));
+      renderGrid('ALL');
+    });
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        navBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGrid(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById('tickerClose').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('ticker').classList.add('hidden');
+    });
+
+    renderGrid('ALL');
+  </script>
+</body>
+</html>
