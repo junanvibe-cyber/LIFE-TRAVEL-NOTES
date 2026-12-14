@@ -690,8 +690,16 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      background: rgba(192, 192, 192, 0.96);
-      padding: 18px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 16px;
+    }
+
+    .game-overlay > div {
+      width: 100%;
+      max-width: 296px;
+      padding: 22px 18px 20px;
+      background: #c0c0c0;
+      border: 2px solid #111111;
     }
 
     .game-overlay.open {
@@ -1697,7 +1705,7 @@ DMs are open.</p>
       const FRAME = 12;
       const PX = FRAME, PY = FRAME;
       const PW = W - FRAME * 2;
-      const PADDLE_W = 54, PADDLE_H = 9;
+      const PADDLE_W = 64, PADDLE_H = 9;
       const PADDLE_Y = H - 46;
       const BALL_W = 12, BR = BALL_W / 2;
       const BRICK_TOP = PY + 108;
