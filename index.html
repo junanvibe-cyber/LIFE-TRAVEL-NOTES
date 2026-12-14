@@ -1731,7 +1731,7 @@ DMs are open.</p>
       let ball = { x: W / 2, y: PADDLE_Y - BR - 1, vx: 0, vy: 0 };
       const keys = { left: false, right: false };
       let pausedFrom = 'running';
-      let rafId = 0, lastT = 0;
+      let rafId = 0, lastT = 0, inLoop = false;
       let pointerId = null, downT = 0, downX = 0, downY = 0, dragPx = 0;
 
       /* --- 3x5 pixel font for cabinet labels --- */
@@ -1965,6 +1965,7 @@ DMs are open.</p>
       /* --- loop --- */
       function loop(t) {
         rafId = 0;
+        inLoop = true;
         if (!lastT) lastT = t;
         let dt = (t - lastT) / 1000;
         lastT = t;
@@ -1976,11 +1977,12 @@ DMs are open.</p>
         updateParticles(dt);
         draw();
 
+        inLoop = false;
         if (state === 'running' || state === 'serve') rafId = requestAnimationFrame(loop);
       }
 
       function startLoop() {
-        if (rafId) return;
+        if (rafId || inLoop) return;
         if (state !== 'running' && state !== 'serve') return;
         lastT = 0;
         rafId = requestAnimationFrame(loop);
