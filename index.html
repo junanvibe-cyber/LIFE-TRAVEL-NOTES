@@ -2283,6 +2283,7 @@ DMs are open.</p>
 
       stageEl.addEventListener('pointermove', function (e) {
         if (!isOpen()) return;
+        if (e.target.closest('.game-underbar')) return;
         if (pointerId === null) {
           if (e.pointerType === 'mouse') movePaddleTo(e.clientX);
           return;
