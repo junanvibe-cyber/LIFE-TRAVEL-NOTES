@@ -932,6 +932,7 @@ DMs are open.</p>
       },
       {
         id: 'monsterzym-2026',
+        hidden: true,
         cat: 'SEOUL, MY VIEW',
         title: 'World of Monsterzym · Asian Championship',
         date: '2026.08.23 · MONSTERZYM',
@@ -1216,7 +1217,8 @@ DMs are open.</p>
         return;
       }
 
-      const items = filter === 'ALL' ? ALBUMS : ALBUMS.filter(a => a.cat === filter);
+      const visible = ALBUMS.filter(a => !a.hidden);
+      const items = filter === 'ALL' ? visible : visible.filter(a => a.cat === filter);
       albumGrid.innerHTML = items.map(album => {
         const meta = album.id === 'piano-playlist' ? '20 TRACKS' : album.photos.length + ' PHOTOS';
         return `
@@ -1237,7 +1239,7 @@ DMs are open.</p>
     }
 
     function openAlbum(id) {
-      const album = ALBUMS.find(a => a.id === id);
+      const album = ALBUMS.find(a => a.id === id && !a.hidden);
       if (!album) return;
       detailTag.textContent = `${album.cat} · ${album.date}`;
       document.getElementById('detailTitle').textContent = album.title;
