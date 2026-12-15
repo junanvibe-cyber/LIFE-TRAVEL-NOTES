@@ -2971,8 +2971,8 @@ DMs are open.</p>
       const GROUND_H = 58;
       let H = 440, S = 1, groundY = H - GROUND_H;
 
-      const HERO_X = 124;
-      const HERO_W = 72, HERO_H = 96, DUCK_H = 58;
+      const HERO_X = 120;
+      const HERO_W = 90, HERO_H = 120, DUCK_H = 74;
 
       const GRAV = 2750, JUMP_V = -1030;
       const BASE_SPEED = 430, MAX_SPEED = 950;
@@ -3039,8 +3039,8 @@ DMs are open.</p>
         osc.stop(t0 + dur + 0.03);
       }
 
-      /* --- pixel hero: 18 x 24 art pixels at 4 units each --- */
-      const AP = 4;
+      /* --- pixel hero: 18 x 24 art pixels --- */
+      const AP = 5;
       const ART_H = 24, ART_DUCK_H = 15;
 
       function heroPal(isNight) {
@@ -3054,12 +3054,15 @@ DMs are open.</p>
       const BODY = [
         [6, 0, 6, 1, 'b'],
         [5, 1, 8, 2, 'b'],
-        [4, 3, 10, 2, 'B'],
+        [4, 3, 10, 1, 'b'],
+        [4, 4, 10, 1, 'B'],
         [4, 5, 10, 5, 's'],
+        [14, 6, 2, 3, 'S'],
         [11, 6, 2, 2, 'e'],
         [9, 9, 2, 1, 'e'],
         [4, 9, 2, 1, 'S'],
         [7, 10, 4, 1, 'S'],
+        [2, 11, 2, 4, 'h'],
         [3, 11, 12, 6, 'h'],
         [4, 11, 10, 1, 'H'],
         [13, 12, 3, 4, 'h'],
@@ -3132,7 +3135,7 @@ DMs are open.</p>
       }
 
       function makeDrone() {
-        return { type: 'drone', x: W + 30, w: 56, h: 26, above: 66 + Math.random() * 18, ph: Math.random() * 6.283 };
+        return { type: 'drone', x: W + 30, w: 56, h: 26, above: 86 + Math.random() * 18, ph: Math.random() * 6.283 };
       }
 
       function drawObstacle(o, pal) {
@@ -3377,8 +3380,8 @@ DMs are open.</p>
 
       function hits(o) {
         const hh = hero.duck && !hero.air ? DUCK_H : HERO_H;
-        const hx1 = HERO_X + 16;
-        const hx2 = HERO_X + (hero.duck && !hero.air ? 66 : HERO_W - 20);
+        const hx1 = HERO_X + 18;
+        const hx2 = HERO_X + (hero.duck && !hero.air ? 104 : HERO_W - 20);
         const hy1 = groundY - hero.y - hh + 4;
         const hy2 = groundY - hero.y;
         const ox1 = o.x + 6;
