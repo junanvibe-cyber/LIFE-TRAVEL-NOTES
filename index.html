@@ -2975,8 +2975,8 @@ DMs are open.</p>
       const HERO_W = 90, HERO_H = 120, DUCK_H = 74;
 
       const GRAV = 2750, JUMP_V = 1030;
-      const BASE_SPEED = 430, MAX_SPEED = 950;
-      const NIGHT_EVERY = 8;
+      const BASE_SPEED = 400, MAX_SPEED = 950;
+      const NIGHT_EVERY = 500;
 
       const KEY_BEST = 'junanvibe.jr.best';
       const KEY_SOUND = 'junanvibe.jr.sound';
@@ -3115,7 +3115,7 @@ DMs are open.</p>
 
       function drawHero(pal) {
         const feet = groundY - hero.y;
-        if (true) {
+        if (hero.duck && !hero.air) {
           block(DUCK_BODY, HERO_X, feet - ART_DUCK_H * AP, pal);
           return;
         }
@@ -3215,9 +3215,9 @@ DMs are open.</p>
           if (x < -160) x += W + 200;
           const y = c.y;
           if (night) {
-            ctx.fillStyle = pal.soft;
+            ctx.fillStyle = pal.ink;
             const tw = Math.sin(clock * 2 + c.tw);
-            if (tw > -0.6) ctx.fillRect(Math.round(x), Math.round(y), 2, 2);
+            if (tw > -0.6) ctx.fillRect(Math.round(x), Math.round(y), 3, 3);
           } else {
             ctx.fillStyle = pal.far;
             const w = Math.round(46 * c.s), h = Math.round(11 * c.s);
@@ -3228,7 +3228,7 @@ DMs are open.</p>
 
         if (night) {
           const mx = W * 0.74, my = 52;
-          ctx.fillStyle = pal.soft;
+          ctx.fillStyle = pal.ink;
           ctx.fillRect(mx, my, 30, 30);
           ctx.fillRect(mx + 6, my - 6, 18, 42);
           ctx.fillStyle = pal.bg;
@@ -3299,7 +3299,7 @@ DMs are open.</p>
       /* --- hud --- */
       function hud() {
         elScore.textContent = String(Math.floor(score));
-        elHi.textContent = String(best);
+        elHi.textContent = String(Math.max(best, Math.floor(score)));
         elLevel.textContent = pad(1 + Math.min(9, Math.floor(score / 250)), 2);
         pauseBtn.textContent = state === 'paused' ? 'Resume' : 'Pause';
         soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
@@ -3422,7 +3422,7 @@ DMs are open.</p>
             tone(180, 0.05, 0.03, 'square', 130);
           }
         }
-        hero.duck = true;
+        hero.duck = duckHeld && !hero.air;
 
         for (let i = obstacles.length - 1; i >= 0; i--) {
           const o = obstacles[i];
@@ -3476,7 +3476,7 @@ DMs are open.</p>
         dust = [];
         hero = { y: 0, vy: 0, air: false, duck: false };
         duckHeld = false;
-        spawnIn = 520;
+        spawnIn = 620;
         night = false;
         flash = 0;
         milestone = 0;
