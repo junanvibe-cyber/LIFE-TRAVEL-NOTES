@@ -764,6 +764,114 @@
       pointer-events: none;
     }
 
+    /* PLAY · game switcher */
+    .play-view {
+      display: none;
+    }
+
+    .play-view.open {
+      display: block;
+    }
+
+    .play-switch {
+      display: inline-flex;
+      border: 1.5px solid var(--fg);
+      margin-bottom: 22px;
+    }
+
+    .play-tab {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 9px;
+      background: #ffffff;
+      border: none;
+      border-left: 1.5px solid var(--fg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 10px 16px 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .play-tab:first-child {
+      border-left: none;
+    }
+
+    .play-tab-num {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--red);
+    }
+
+    .play-tab:hover {
+      background: var(--surface);
+    }
+
+    .play-tab.active,
+    .play-tab.active:hover {
+      background: var(--fg);
+      color: #ffffff;
+    }
+
+    .play-tab.active .play-tab-num {
+      color: #ffffff;
+      opacity: 0.55;
+    }
+
+    /* PLAY · Junan Run stage */
+    .runner-stage {
+      max-width: 720px;
+    }
+
+    .game-canvas-wrap.runner-wrap {
+      aspect-ratio: 2 / 1;
+      background: #f7f7f7;
+    }
+
+    .runner-touch {
+      display: none;
+      gap: 10px;
+      margin-top: 10px;
+      touch-action: manipulation;
+    }
+
+    .runner-touch-btn {
+      flex: 1 1 0;
+      background: #ffffff;
+      border: 1.5px solid var(--fg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 13px 0 12px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .runner-touch-btn:active {
+      background: var(--fg);
+      color: #ffffff;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .runner-touch {
+        display: flex;
+      }
+
+      .game-canvas-wrap.runner-wrap {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
     /* CLIPS · vertical reels */
     .clips-view {
       display: none;
@@ -1280,6 +1388,17 @@
       <div class="empty-rule"></div>
     </section>
 
+    <!-- PLAY · two cabinets -->
+    <section class="play-view" id="playView">
+      <div class="play-switch" role="tablist" aria-label="Play">
+        <button class="play-tab active" data-game="breakout" role="tab" aria-selected="true">
+          <span class="play-tab-num">01</span><span>Breakout</span>
+        </button>
+        <button class="play-tab" data-game="junan" role="tab" aria-selected="false">
+          <span class="play-tab-num">02</span><span>Junan Run</span>
+        </button>
+      </div>
+
     <!-- PLAY · Brick Breaker -->
     <section class="game-view" id="gameView">
       <div class="game-head">
@@ -1316,6 +1435,47 @@
           <span class="game-hint">Drag · Arrows · Space</span>
         </div>
       </div>
+    </section>
+
+    <!-- PLAY · Junan Run -->
+    <section class="game-view" id="junanView">
+      <div class="game-head">
+        <div>
+          <p class="game-kicker">Play · No. 02</p>
+          <h1 class="game-title">Junan Run</h1>
+        </div>
+        <div class="game-hud">
+          <div class="hud-item"><span class="hud-label">Score</span><span class="hud-value" id="jrScore">0</span></div>
+          <div class="hud-item"><span class="hud-label">Hi</span><span class="hud-value" id="jrHi">0</span></div>
+          <div class="hud-item"><span class="hud-label">Level</span><span class="hud-value" id="jrLevel">01</span></div>
+        </div>
+      </div>
+
+      <div class="game-stage runner-stage" id="junanStage">
+        <div class="game-canvas-wrap runner-wrap" id="junanCanvasWrap">
+          <canvas id="junanCanvas"></canvas>
+          <div class="game-overlay" id="jrOverlay">
+            <div>
+              <p class="ov-kicker" id="jrOvKicker">Play · No. 02</p>
+              <h2 class="ov-title" id="jrOvTitle">Junan<br />Run</h2>
+              <p class="ov-note" id="jrOvNote">Jump the cameras and tripods, duck under the drones. Space or tap to jump.</p>
+              <button class="ov-btn" id="jrStartBtn">Start</button>
+            </div>
+          </div>
+        </div>
+        <div class="runner-touch">
+          <button class="runner-touch-btn" id="jrJumpBtn">Jump</button>
+          <button class="runner-touch-btn" id="jrDuckBtn">Duck</button>
+        </div>
+        <div class="game-underbar">
+          <div>
+            <button class="game-mini-btn" id="jrSoundBtn" aria-pressed="true">Sound on</button>
+            <button class="game-mini-btn" id="jrPauseBtn">Pause</button>
+          </div>
+          <span class="game-hint">Space · Up / Down · Tap</span>
+        </div>
+      </div>
+    </section>
     </section>
 
     <!-- CLIPS · vertical reels -->
@@ -1879,11 +2039,14 @@ DMs are open.</p>
 
       if (filter === 'PLAY') {
         albumGrid.style.display = 'none';
-        BB.enter();
+        playView.classList.add('open');
+        showGame();
         return;
       }
 
+      playView.classList.remove('open');
       BB.leave();
+      JR.leave();
 
       if (filter === 'CLIPS') {
         albumGrid.style.display = 'none';
@@ -2051,6 +2214,9 @@ DMs are open.</p>
       e.stopPropagation();
       document.getElementById('ticker').classList.add('hidden');
     });
+
+    /* which cabinet is on stage: 'breakout' | 'junan' */
+    const PLAY = { game: 'breakout' };
 
     /* ================= PLAY · BRICK BREAKER (1980s arcade cabinet) ================= */
     const BB = (function () {
@@ -2634,7 +2800,7 @@ DMs are open.</p>
 
       /* --- input --- */
       function isOpen() {
-        return view.classList.contains('open');
+        return view.classList.contains('open') && PLAY.game === 'breakout';
       }
 
       function movePaddleTo(clientX) {
@@ -2773,6 +2939,773 @@ DMs are open.</p>
 
       return { enter: enter, leave: leave };
     })();
+
+    /* ================= PLAY · JUNAN RUN (endless runner) ================= */
+    const JR = (function () {
+      const view = document.getElementById('junanView');
+      const canvas = document.getElementById('junanCanvas');
+      const wrap = document.getElementById('junanCanvasWrap');
+      const stageEl = document.getElementById('junanStage');
+
+      if (!view || !canvas || !wrap || !stageEl) {
+        return { enter: function () {}, leave: function () {} };
+      }
+
+      const ctx = canvas.getContext('2d');
+
+      const elScore = document.getElementById('jrScore');
+      const elHi = document.getElementById('jrHi');
+      const elLevel = document.getElementById('jrLevel');
+      const overlay = document.getElementById('jrOverlay');
+      const ovKicker = document.getElementById('jrOvKicker');
+      const ovTitle = document.getElementById('jrOvTitle');
+      const ovNote = document.getElementById('jrOvNote');
+      const ovBtn = document.getElementById('jrStartBtn');
+      const soundBtn = document.getElementById('jrSoundBtn');
+      const pauseBtn = document.getElementById('jrPauseBtn');
+      const jumpBtn = document.getElementById('jrJumpBtn');
+      const duckBtn = document.getElementById('jrDuckBtn');
+
+      /* --- world (logical units; the canvas height follows the device) --- */
+      const W = 880;
+      const GROUND_H = 58;
+      let H = 440, S = 1, groundY = H - GROUND_H;
+
+      const HERO_X = 124;
+      const HERO_W = 72, HERO_H = 96, DUCK_H = 58;
+
+      const GRAV = 2750, JUMP_V = -1030;
+      const BASE_SPEED = 430, MAX_SPEED = 950;
+      const NIGHT_EVERY = 500;
+
+      const KEY_BEST = 'junanvibe.jr.best';
+      const KEY_SOUND = 'junanvibe.jr.sound';
+
+      const ACCENT = '#e60000';
+      const DAY = { bg: '#f7f7f7', ink: '#2f2f2f', soft: '#d5d5d5', far: '#e8e8e8' };
+      const NIGHT = { bg: '#151515', ink: '#ededed', soft: '#4a4a4a', far: '#242424' };
+
+      /* --- state --- */
+      let state = 'ready';
+      let score = 0, best = 0, soundOn = true, speed = BASE_SPEED, dist = 0;
+      let hero = { y: 0, vy: 0, air: false, duck: false };
+      let duckHeld = false;
+      let obstacles = [], scenery = [], dust = [];
+      let spawnIn = 420;
+      let night = false, flash = 0, milestone = 0;
+      let pausedFrom = 'running';
+      let rafId = 0, lastT = 0, inLoop = false, clock = 0;
+
+      try { best = parseInt(localStorage.getItem(KEY_BEST) || '0', 10) || 0; } catch (e) { best = 0; }
+      try { soundOn = localStorage.getItem(KEY_SOUND) !== 'off'; } catch (e) { soundOn = true; }
+
+      function pad(n, len) {
+        let s = String(Math.max(0, Math.floor(n)));
+        while (s.length < len) s = '0' + s;
+        return s.slice(-len);
+      }
+
+      /* --- sound: short square blips, silent if audio is blocked --- */
+      let audioCtx = null;
+
+      function audio() {
+        if (!soundOn) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          try { audioCtx = new AC(); } catch (e) { return null; }
+        }
+        if (audioCtx.state === 'suspended') {
+          try { audioCtx.resume(); } catch (e) {}
+        }
+        return audioCtx;
+      }
+
+      function tone(freq, dur, vol, type, endFreq, delay) {
+        const ac = audio();
+        if (!ac) return;
+        const t0 = ac.currentTime + (delay || 0);
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type || 'square';
+        osc.frequency.setValueAtTime(freq, t0);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t0 + dur);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.05, t0 + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.03);
+      }
+
+      /* --- pixel hero: 18 x 24 art pixels at 4 units each --- */
+      const AP = 4;
+      const ART_H = 24, ART_DUCK_H = 15;
+
+      function heroPal(isNight) {
+        if (isNight) {
+          return { b: '#ff3030', B: '#bb1c1c', s: '#f2c6a0', S: '#cb9d75', e: '#141414', h: '#e4e4e4', H: '#ffffff', j: '#b6bfca', w: '#ffffff' };
+        }
+        return { b: '#e60000', B: '#a51212', s: '#f2c6a0', S: '#d8a67c', e: '#161616', h: '#262626', H: '#3f3f3f', j: '#2f4257', w: '#ffffff' };
+      }
+
+      /* standing head + hoodie (rows 0-16) */
+      const BODY = [
+        [6, 0, 6, 1, 'b'],
+        [5, 1, 8, 2, 'b'],
+        [4, 3, 10, 2, 'B'],
+        [4, 5, 10, 5, 's'],
+        [11, 6, 2, 2, 'e'],
+        [9, 9, 2, 1, 'e'],
+        [4, 9, 2, 1, 'S'],
+        [7, 10, 4, 1, 'S'],
+        [3, 11, 12, 6, 'h'],
+        [4, 11, 10, 1, 'H'],
+        [13, 12, 3, 4, 'h'],
+        [13, 15, 2, 2, 's'],
+        [4, 16, 10, 1, 'h']
+      ];
+
+      const LEGS_RUN1 = [
+        [5, 17, 3, 3, 'j'], [2, 20, 3, 3, 'j'], [1, 23, 5, 1, 'w'],
+        [9, 17, 3, 3, 'j'], [10, 20, 3, 3, 'j'], [11, 23, 5, 1, 'w']
+      ];
+
+      const LEGS_RUN2 = [
+        [6, 17, 3, 4, 'j'], [6, 21, 2, 2, 'j'], [5, 23, 5, 1, 'w'],
+        [9, 17, 3, 4, 'j'], [10, 21, 2, 2, 'j'], [10, 23, 5, 1, 'w']
+      ];
+
+      const LEGS_JUMP = [
+        [5, 17, 3, 3, 'j'], [3, 19, 4, 3, 'j'], [1, 22, 5, 1, 'w'],
+        [9, 17, 3, 3, 'j'], [11, 19, 4, 3, 'j'], [12, 22, 5, 1, 'w']
+      ];
+
+      /* crouched: 24 x 15 art pixels */
+      const DUCK_BODY = [
+        [10, 0, 8, 1, 'b'],
+        [9, 1, 10, 2, 'b'],
+        [9, 3, 10, 1, 'B'],
+        [9, 4, 11, 5, 's'],
+        [17, 5, 2, 2, 'e'],
+        [17, 8, 2, 1, 'e'],
+        [2, 7, 11, 6, 'h'],
+        [3, 7, 9, 1, 'H'],
+        [14, 8, 5, 3, 'h'],
+        [18, 10, 2, 2, 's'],
+        [4, 12, 6, 2, 'j'],
+        [1, 14, 6, 1, 'w'],
+        [10, 12, 5, 2, 'j'],
+        [10, 14, 5, 1, 'w']
+      ];
+
+      function block(list, ox, oy, pal) {
+        for (let i = 0; i < list.length; i++) {
+          const r = list[i];
+          const c = pal[r[4]];
+          if (!c) continue;
+          ctx.fillStyle = c;
+          ctx.fillRect(Math.round(ox + r[0] * AP), Math.round(oy + r[1] * AP), r[2] * AP, r[3] * AP);
+        }
+      }
+
+      function drawHero(pal) {
+        const feet = groundY - hero.y;
+        if (hero.duck && !hero.air) {
+          block(DUCK_BODY, HERO_X, feet - ART_DUCK_H * AP, pal);
+          return;
+        }
+        const oy = feet - ART_H * AP;
+        block(BODY, HERO_X, oy, pal);
+        const legs = hero.air ? LEGS_JUMP : (Math.floor(dist / 26) % 2 ? LEGS_RUN2 : LEGS_RUN1);
+        block(legs, HERO_X, oy, pal);
+      }
+
+      /* --- obstacles: cameras on tripods, film canisters, drones --- */
+      function makeCamera() {
+        return { type: 'camera', x: W + 30, w: 40, h: 84, above: 0 };
+      }
+
+      function makeFilm(x) {
+        return { type: 'film', x: x, w: 26, h: 34, above: 0 };
+      }
+
+      function makeDrone() {
+        return { type: 'drone', x: W + 30, w: 56, h: 26, above: 66 + Math.random() * 18, ph: Math.random() * 6.283 };
+      }
+
+      function drawObstacle(o, pal) {
+        const x = Math.round(o.x);
+        const bob = o.type === 'drone' ? Math.sin(clock * 3.4 + o.ph) * 5 : 0;
+        const bottom = Math.round(groundY - o.above + bob);
+        const top = bottom - o.h;
+
+        ctx.fillStyle = pal.ink;
+
+        if (o.type === 'camera') {
+          ctx.fillRect(x + 3, top, 11, 6);
+          ctx.fillRect(x, top + 5, 40, 19);
+          ctx.fillStyle = pal.bg;
+          ctx.fillRect(x + 10, top + 9, 19, 11);
+          ctx.fillStyle = pal.ink;
+          ctx.fillRect(x + 14, top + 11, 11, 7);
+          ctx.fillRect(x + 17, top + 24, 6, 19);
+          ctx.fillRect(x + 13, top + 43, 7, 10);
+          ctx.fillRect(x + 9, top + 53, 7, 12);
+          ctx.fillRect(x + 5, top + 65, 7, 19);
+          ctx.fillRect(x + 20, top + 43, 7, 10);
+          ctx.fillRect(x + 24, top + 53, 7, 12);
+          ctx.fillRect(x + 28, top + 65, 7, 19);
+          return;
+        }
+
+        if (o.type === 'film') {
+          ctx.fillRect(x + 6, top, 14, 4);
+          ctx.fillRect(x, top + 4, 26, 22);
+          ctx.fillStyle = pal.bg;
+          ctx.fillRect(x, top + 13, 26, 3);
+          ctx.fillStyle = pal.ink;
+          ctx.fillRect(x + 1, top + 26, 24, 8);
+          return;
+        }
+
+        /* drone */
+        const spin = Math.floor(clock * 18) % 2;
+        ctx.fillRect(x + (spin ? 1 : 0), top, 17, 2);
+        ctx.fillRect(x + (spin ? 39 : 38), top, 17, 2);
+        ctx.fillRect(x + 14, top + 4, 10, 3);
+        ctx.fillRect(x + 32, top + 4, 10, 3);
+        ctx.fillRect(x + 18, top + 4, 20, 12);
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(x + 22, top + 7, 8, 5);
+        ctx.fillStyle = pal.ink;
+        ctx.fillRect(x + 20, top + 16, 4, 7);
+        ctx.fillRect(x + 32, top + 16, 4, 7);
+        ctx.fillRect(x + 16, top + 23, 24, 3);
+        if (Math.floor(clock * 5) % 2) {
+          ctx.fillStyle = ACCENT;
+          ctx.fillRect(x + 35, top + 8, 3, 3);
+        }
+      }
+
+      /* --- scenery, ground --- */
+      function buildScenery() {
+        scenery = [];
+        const n = 7;
+        const sky = Math.max(120, groundY - 240);
+        for (let i = 0; i < n; i++) {
+          scenery.push({
+            x: (i * W) / n + Math.random() * 80,
+            y: 34 + Math.random() * sky,
+            s: 0.65 + Math.random() * 0.75,
+            tw: Math.random() * 6.283
+          });
+        }
+      }
+
+      function drawScenery(pal) {
+        const drift = (dist * 0.12) % (W + 200);
+        for (let i = 0; i < scenery.length; i++) {
+          const c = scenery[i];
+          let x = c.x - drift;
+          if (x < -160) x += W + 200;
+          const y = c.y;
+          if (night) {
+            ctx.fillStyle = pal.soft;
+            const tw = Math.sin(clock * 2 + c.tw);
+            if (tw > -0.6) ctx.fillRect(Math.round(x), Math.round(y), 2, 2);
+          } else {
+            ctx.fillStyle = pal.far;
+            const w = Math.round(46 * c.s), h = Math.round(11 * c.s);
+            ctx.fillRect(Math.round(x), Math.round(y), w, h);
+            ctx.fillRect(Math.round(x + w * 0.22), Math.round(y - h), Math.round(w * 0.5), h);
+          }
+        }
+
+        if (night) {
+          const mx = W * 0.74, my = 52;
+          ctx.fillStyle = pal.soft;
+          ctx.fillRect(mx, my, 30, 30);
+          ctx.fillRect(mx + 6, my - 6, 18, 42);
+          ctx.fillStyle = pal.bg;
+          ctx.fillRect(mx + 12, my + 4, 16, 16);
+        }
+      }
+
+      function drawGround(pal) {
+        ctx.fillStyle = pal.ink;
+        ctx.fillRect(0, groundY, W, 3);
+        const off = dist % 44;
+        for (let x = -off; x < W; x += 44) ctx.fillRect(Math.round(x), groundY + 9, 22, 2);
+        const off2 = dist % 173;
+        for (let i = 0; i < 9; i++) {
+          let x = i * 173 - off2;
+          if (x < -20) x += 173 * 9;
+          if (x > W + 20) continue;
+          ctx.fillRect(Math.round(x), groundY + 18 + (i % 3) * 7, 3 + (i % 2) * 3, 2);
+        }
+      }
+
+      /* --- drawing --- */
+      function draw() {
+        if (!canvas.width || !canvas.height) return;
+        const sc = canvas.width / W;
+        ctx.setTransform(sc, 0, 0, sc, 0, 0);
+
+        const pal = night ? NIGHT : DAY;
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        drawScenery(pal);
+        drawGround(pal);
+
+        for (let i = 0; i < obstacles.length; i++) drawObstacle(obstacles[i], pal);
+        drawHero(heroPal(night));
+
+        for (let i = 0; i < dust.length; i++) {
+          const d = dust[i];
+          ctx.globalAlpha = Math.max(0, Math.min(1, d.life / d.max));
+          ctx.fillStyle = pal.soft;
+          ctx.fillRect(Math.round(d.x), Math.round(d.y), d.s, d.s);
+        }
+        ctx.globalAlpha = 1;
+
+        if (flash > 0) {
+          ctx.fillStyle = night ? 'rgba(255,255,255,' + (flash * 0.5) + ')' : 'rgba(0,0,0,' + (flash * 0.32) + ')';
+          ctx.fillRect(0, 0, W, H);
+        }
+      }
+
+      function fitCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const cw = Math.round(rect.width * dpr);
+        const ch = Math.round(rect.height * dpr);
+        if (canvas.width !== cw || canvas.height !== ch) {
+          canvas.width = cw;
+          canvas.height = ch;
+        }
+        S = cw / W;
+        H = ch / S;
+        groundY = H - GROUND_H;
+        draw();
+      }
+
+      /* --- hud --- */
+      function hud() {
+        elScore.textContent = String(Math.floor(score));
+        elHi.textContent = String(best);
+        elLevel.textContent = pad(1 + Math.min(9, Math.floor(score / 250)), 2);
+        pauseBtn.textContent = state === 'paused' ? 'Resume' : 'Pause';
+        soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
+        soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+      }
+
+      function showOverlay(kicker, title, note, btn) {
+        ovKicker.textContent = kicker;
+        ovTitle.innerHTML = title;
+        ovNote.textContent = note;
+        ovBtn.textContent = btn;
+        overlay.classList.add('open');
+      }
+
+      function hideOverlay() {
+        overlay.classList.remove('open');
+      }
+
+      /* --- dust --- */
+      function puff() {
+        for (let i = 0; i < 7; i++) {
+          dust.push({
+            x: HERO_X + 18 + Math.random() * 34,
+            y: groundY - 2 - Math.random() * 6,
+            vx: -40 - Math.random() * 90,
+            vy: -20 - Math.random() * 60,
+            life: 0.3 + Math.random() * 0.25,
+            max: 0.55,
+            s: 2 + Math.random() * 2
+          });
+        }
+        if (dust.length > 120) dust.splice(0, dust.length - 120);
+      }
+
+      function updateDust(dt) {
+        for (let i = dust.length - 1; i >= 0; i--) {
+          const d = dust[i];
+          d.life -= dt;
+          if (d.life <= 0) { dust.splice(i, 1); continue; }
+          d.vy += 240 * dt;
+          d.x += d.vx * dt;
+          d.y += d.vy * dt;
+        }
+      }
+
+      /* --- play --- */
+      function jump() {
+        if (state !== 'running' || hero.air) return;
+        hero.vy = JUMP_V;
+        hero.air = true;
+        hero.duck = false;
+        tone(320, 0.11, 0.05, 'square', 760);
+      }
+
+      function setDuck(on) {
+        duckHeld = on;
+        if (on && hero.air && state === 'running') hero.vy += 420;
+        hero.duck = on && !hero.air;
+      }
+
+      function spawn() {
+        const roll = Math.random();
+        if (score > 110 && roll < 0.26) {
+          obstacles.push(makeDrone());
+          spawnIn = Math.max(320, speed * (1.05 + Math.random() * 0.55));
+          return;
+        }
+        if (roll < 0.58) {
+          obstacles.push(makeCamera());
+          spawnIn = Math.max(320, speed * (0.95 + Math.random() * 0.8));
+          return;
+        }
+        const n = 1 + Math.floor(Math.random() * (score > 220 ? 3 : 2));
+        const startX = W + 30;
+        for (let i = 0; i < n; i++) obstacles.push(makeFilm(startX + i * 32));
+        spawnIn = Math.max(320, speed * (0.9 + Math.random() * 0.75));
+      }
+
+      function hits(o) {
+        const hh = hero.duck && !hero.air ? DUCK_H : HERO_H;
+        const hx1 = HERO_X + 16;
+        const hx2 = HERO_X + (hero.duck && !hero.air ? 66 : HERO_W - 20);
+        const hy1 = groundY - hero.y - hh + 4;
+        const hy2 = groundY - hero.y;
+        const ox1 = o.x + 6;
+        const ox2 = o.x + o.w - 6;
+        const oy2 = groundY - o.above - 2;
+        const oy1 = oy2 - o.h + 4;
+        return hx1 < ox2 && hx2 > ox1 && hy1 < oy2 && hy2 > oy1;
+      }
+
+      function update(dt) {
+        speed = Math.min(BASE_SPEED + score * 0.9, MAX_SPEED);
+        const dx = speed * dt;
+        dist += dx;
+
+        const before = Math.floor(score / 100);
+        score += dx / 50;
+        if (Math.floor(score / 100) > before) {
+          tone(960, 0.06, 0.045, 'square');
+          tone(1240, 0.08, 0.045, 'square', 0, 0.09);
+        }
+
+        const wantNight = Math.floor(score / NIGHT_EVERY) % 2 === 1;
+        if (wantNight !== night) {
+          night = wantNight;
+          flash = 0.22;
+          buildScenery();
+          tone(night ? 420 : 640, 0.12, 0.04, 'triangle', night ? 300 : 780);
+        }
+
+        if (hero.air) {
+          hero.vy += GRAV * dt;
+          hero.y += hero.vy * dt;
+          if (hero.y <= 0) {
+            hero.y = 0;
+            hero.vy = 0;
+            hero.air = false;
+            puff();
+            tone(180, 0.05, 0.03, 'square', 130);
+          }
+        }
+        hero.duck = duckHeld && !hero.air;
+
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const o = obstacles[i];
+          o.x -= dx;
+          if (o.x + o.w < -60) { obstacles.splice(i, 1); continue; }
+          if (hits(o)) { die(); return; }
+        }
+
+        spawnIn -= dx;
+        if (spawnIn <= 0) spawn();
+
+        hud();
+      }
+
+      function loop(t) {
+        rafId = 0;
+        inLoop = true;
+        if (!lastT) lastT = t;
+        let dt = (t - lastT) / 1000;
+        lastT = t;
+        if (!(dt > 0)) dt = 1 / 120;
+        if (dt > 0.05) dt = 0.05;
+        clock = t / 1000;
+
+        if (state === 'running') update(dt);
+        if (flash > 0) flash = Math.max(0, flash - dt);
+        updateDust(dt);
+        draw();
+
+        inLoop = false;
+        if (state === 'running') rafId = requestAnimationFrame(loop);
+      }
+
+      function startLoop() {
+        if (rafId || inLoop) return;
+        if (state !== 'running') return;
+        lastT = 0;
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function stopLoop() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+
+      function startGame() {
+        score = 0;
+        dist = 0;
+        speed = BASE_SPEED;
+        obstacles = [];
+        dust = [];
+        hero = { y: 0, vy: 0, air: false, duck: false };
+        duckHeld = false;
+        spawnIn = 520;
+        night = false;
+        flash = 0;
+        milestone = 0;
+        buildScenery();
+        state = 'running';
+        hideOverlay();
+        hud();
+        startLoop();
+      }
+
+      function die() {
+        state = 'over';
+        stopLoop();
+        duckHeld = false;
+        hero.duck = false;
+        const finalScore = Math.floor(score);
+        if (finalScore > best) {
+          best = finalScore;
+          try { localStorage.setItem(KEY_BEST, String(best)); } catch (e) {}
+        }
+        tone(300, 0.15, 0.055, 'square', 150);
+        tone(150, 0.28, 0.05, 'square', 70, 0.14);
+        hud();
+        showOverlay('Score ' + pad(finalScore, 4), 'Game<br />Over', 'Best ' + pad(best, 4) + ' · Cameras, film and drones got you.', 'Run again');
+        draw();
+      }
+
+      function pause() {
+        if (state !== 'running') return;
+        pausedFrom = 'running';
+        state = 'paused';
+        stopLoop();
+        duckHeld = false;
+        hero.duck = false;
+        showOverlay('Paused', 'Paused', 'Score ' + pad(score, 4) + ' · Level ' + pad(1 + Math.min(9, Math.floor(score / 250)), 2), 'Resume');
+        hud();
+        draw();
+      }
+
+      function resume() {
+        if (state !== 'paused') return;
+        state = 'running';
+        hideOverlay();
+        hud();
+        startLoop();
+      }
+
+      function primaryAction() {
+        if (state === 'running') pause();
+        else if (state === 'paused') resume();
+        else startGame();
+      }
+
+      function showReady() {
+        state = 'ready';
+        stopLoop();
+        score = 0;
+        dist = 0;
+        obstacles = [];
+        dust = [];
+        hero = { y: 0, vy: 0, air: false, duck: false };
+        duckHeld = false;
+        night = false;
+        flash = 0;
+        buildScenery();
+        hud();
+        showOverlay('Play · No. 02', 'Junan<br />Run', 'Space or tap to jump, hold down to duck. Cameras, tripods, film and drones ahead.', 'Start');
+        fitCanvas();
+      }
+
+      /* --- input --- */
+      function isOpen() {
+        return view.classList.contains('open') && PLAY.game === 'junan';
+      }
+
+      stageEl.addEventListener('pointerdown', function (e) {
+        if (!isOpen()) return;
+        if (e.target.closest('button')) return;
+        if (e.target.closest('.game-overlay')) return;
+        audio();
+        if (state === 'running') jump();
+        else primaryAction();
+      });
+
+      ovBtn.addEventListener('click', function () {
+        audio();
+        primaryAction();
+        ovBtn.blur();
+      });
+
+      pauseBtn.addEventListener('click', function () {
+        audio();
+        if (state === 'paused') resume();
+        else pause();
+        pauseBtn.blur();
+      });
+
+      soundBtn.addEventListener('click', function () {
+        soundOn = !soundOn;
+        try { localStorage.setItem(KEY_SOUND, soundOn ? 'on' : 'off'); } catch (e) {}
+        hud();
+        if (soundOn) tone(620, 0.06, 0.04);
+        soundBtn.blur();
+      });
+
+      jumpBtn.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        if (!isOpen()) return;
+        audio();
+        if (state === 'running') jump();
+        else primaryAction();
+      });
+
+      duckBtn.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        if (!isOpen()) return;
+        audio();
+        if (state !== 'running') { primaryAction(); return; }
+        setDuck(true);
+        try { duckBtn.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      function endDuck(e) {
+        if (duckHeld) setDuck(false);
+        if (e && e.pointerId !== undefined) {
+          try { duckBtn.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+      }
+
+      duckBtn.addEventListener('pointerup', endDuck);
+      duckBtn.addEventListener('pointercancel', endDuck);
+      duckBtn.addEventListener('lostpointercapture', endDuck);
+
+      window.addEventListener('keydown', function (e) {
+        if (!isOpen()) return;
+        const k = e.key;
+        if (k === ' ' || k === 'Spacebar' || k === 'ArrowUp' || k === 'w' || k === 'W') {
+          e.preventDefault();
+          audio();
+          if (state === 'running') jump();
+          else if (state === 'over' || state === 'ready') startGame();
+          else if (state === 'paused') resume();
+          return;
+        }
+        if (k === 'ArrowDown' || k === 's' || k === 'S') {
+          e.preventDefault();
+          if (state === 'running') setDuck(true);
+          return;
+        }
+        if (k === 'p' || k === 'P' || k === 'Escape') {
+          if (state === 'running') pause();
+          else if (state === 'paused') resume();
+        }
+      });
+
+      window.addEventListener('keyup', function (e) {
+        const k = e.key;
+        if (k === 'ArrowDown' || k === 's' || k === 'S') {
+          if (isOpen()) setDuck(false);
+        }
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && state === 'running') pause();
+      });
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(function () { fitCanvas(); }).observe(wrap);
+      } else {
+        window.addEventListener('resize', fitCanvas);
+      }
+      window.addEventListener('orientationchange', function () { setTimeout(fitCanvas, 180); });
+
+      /* --- tab hooks --- */
+      function enter() {
+        view.classList.add('open');
+        if (state === 'ready') showReady();
+        else if (state === 'paused') {
+          showOverlay('Paused', 'Paused', 'Score ' + pad(score, 4) + ' · Level ' + pad(1 + Math.min(9, Math.floor(score / 250)), 2), 'Resume');
+        } else if (state === 'over') {
+          draw();
+        }
+        hud();
+        fitCanvas();
+        setTimeout(fitCanvas, 60);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function leave() {
+        view.classList.remove('open');
+        if (state === 'running') pause();
+        stopLoop();
+        duckHeld = false;
+        hero.duck = false;
+      }
+
+      buildScenery();
+      hud();
+
+      return { enter: enter, leave: leave };
+    })();
+
+    /* --- PLAY switcher --- */
+    const playView = document.getElementById('playView');
+    const playTabs = Array.prototype.slice.call(document.querySelectorAll('.play-tab'));
+
+    function showGame() {
+      playTabs.forEach(function (t) {
+        const on = t.dataset.game === PLAY.game;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (PLAY.game === 'junan') {
+        BB.leave();
+        JR.enter();
+      } else {
+        JR.leave();
+        BB.enter();
+      }
+    }
+
+    playTabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        const name = t.dataset.game === 'junan' ? 'junan' : 'breakout';
+        if (PLAY.game !== name) {
+          PLAY.game = name;
+          showGame();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        t.blur();
+      });
+    });
 
     renderGrid('ALL');
   </script>
