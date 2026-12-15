@@ -367,75 +367,9 @@
     }
 
 
-    /* Static clickable playlist tracklist inside piano-playlist album */
-    .playlist-extra {
-      margin-top: 28px;
-      border-top: 2px solid var(--fg);
-      padding-top: 16px;
-    }
-
-    .playlist-extra-head {
-      font-family: 'Montserrat', 'Pretendard', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-
-    .pl-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--fg);
-      transition: background 0.15s;
-    }
-
-    .pl-row:hover {
-      background: var(--surface);
-    }
-
-    .pl-num {
-      font-family: 'Montserrat', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      width: 24px;
-      flex-shrink: 0;
-    }
-
-    .pl-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .pl-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--fg);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .pl-artist {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .pl-play {
-      font-family: 'Montserrat', 'Pretendard', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--red);
-      flex-shrink: 0;
+    /* nav items can be hidden without deleting them (SNS NOTES) */
+    .nav-btn[hidden] {
+      display: none;
     }
 
     /* About View */
@@ -1199,8 +1133,9 @@
       <button class="nav-btn" data-filter="SEOUL, MY VIEW">SEOUL, MY VIEW</button>
       <button class="nav-btn" data-filter="TRAVEL">TRAVEL</button>
       <button class="nav-btn" data-filter="FOOD">FOOD</button>
-      <button class="nav-btn" data-filter="SNS NOTES">SNS NOTES</button>
-      <button class="nav-btn" data-filter="PLAYLISTS">PLAYLISTS</button>
+      <!-- SNS NOTES hidden on 2026-12-16. Markup, EMPTY_COPY and the empty-state
+           section are kept intact: remove the `hidden` attribute below to restore. -->
+      <button class="nav-btn" data-filter="SNS NOTES" hidden>SNS NOTES</button>
       <button class="nav-btn" data-filter="CLIPS">CLIPS</button>
       <button class="nav-btn" data-filter="PLAY">PLAY</button>
       <button class="nav-btn" data-filter="ABOUT">ABOUT</button>
@@ -1224,169 +1159,6 @@
         <p class="detail-note" id="detailNote"></p>
       </div>
       <div class="masonry" id="masonryGrid"></div>
-      <div class="playlist-extra" id="playlistExtra" hidden>
-        <p class="playlist-extra-head">TAP ANY TRACK TO LISTEN ON YOUTUBE MUSIC</p>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=39JI0Lf69o0">
-          <span class="pl-num">01</span>
-          <span class="pl-info">
-            <span class="pl-title">Where's My Umbrella</span>
-            <span class="pl-artist">Franz Gordon</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=L8EaJYQZ6pE">
-          <span class="pl-num">02</span>
-          <span class="pl-info">
-            <span class="pl-title">Red Tea</span>
-            <span class="pl-artist">Franz Gordon</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=0-nzl3nG-7M">
-          <span class="pl-num">03</span>
-          <span class="pl-info">
-            <span class="pl-title">By Nightfall</span>
-            <span class="pl-artist">Gavin Luke</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=6PwIXqifhXE">
-          <span class="pl-num">04</span>
-          <span class="pl-info">
-            <span class="pl-title">Goodbye Is Not the End</span>
-            <span class="pl-artist">Johannes Bornlöf</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=rLjDfNrVzMY">
-          <span class="pl-num">05</span>
-          <span class="pl-info">
-            <span class="pl-title">The English Affair</span>
-            <span class="pl-artist">Howard Harper-Barnes</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=-EsA6CrvKhc">
-          <span class="pl-num">06</span>
-          <span class="pl-info">
-            <span class="pl-title">We'll Meet Again</span>
-            <span class="pl-artist">Jeremy Blake</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=jPkTHqF5jck">
-          <span class="pl-num">07</span>
-          <span class="pl-info">
-            <span class="pl-title">Gray</span>
-            <span class="pl-artist">Ever So Blue</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=zIKS_U5lRL0">
-          <span class="pl-num">08</span>
-          <span class="pl-info">
-            <span class="pl-title">Dismantle</span>
-            <span class="pl-artist">Peter Sandberg</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=H2kP2JGEw7s">
-          <span class="pl-num">09</span>
-          <span class="pl-info">
-            <span class="pl-title">Sleeping Lotus</span>
-            <span class="pl-artist">Joep Beving</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=jgBm4d7vPQY">
-          <span class="pl-num">10</span>
-          <span class="pl-info">
-            <span class="pl-title">I'll Remember You</span>
-            <span class="pl-artist">Jeremy Blake</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=0kYc55bXJFI">
-          <span class="pl-num">11</span>
-          <span class="pl-info">
-            <span class="pl-title">Near Light</span>
-            <span class="pl-artist">Ólafur Arnalds</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=9R1vOdO0Gwk">
-          <span class="pl-num">12</span>
-          <span class="pl-info">
-            <span class="pl-title">Eden</span>
-            <span class="pl-artist">Hania Rani</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=gArIvTJdrEc">
-          <span class="pl-num">13</span>
-          <span class="pl-info">
-            <span class="pl-title">Bluebird (Solo Piano Version)</span>
-            <span class="pl-artist">Alexis Ffrench</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=VUCI-1vIbUo">
-          <span class="pl-num">14</span>
-          <span class="pl-info">
-            <span class="pl-title">Nuvole Bianche</span>
-            <span class="pl-artist">Ludovico Einaudi</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=Zx6gr_Ch9x8">
-          <span class="pl-num">15</span>
-          <span class="pl-info">
-            <span class="pl-title">Opus 23</span>
-            <span class="pl-artist">Dustin O'Halloran</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=fsDZqNLBfNo">
-          <span class="pl-num">16</span>
-          <span class="pl-info">
-            <span class="pl-title">Rue des trois frères</span>
-            <span class="pl-artist">Fabrizio Paterlini</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=OGPesu-zP-Y">
-          <span class="pl-num">17</span>
-          <span class="pl-info">
-            <span class="pl-title">Stay in the Dark</span>
-            <span class="pl-artist">Lambert</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=srAfMIuBlgs">
-          <span class="pl-num">18</span>
-          <span class="pl-info">
-            <span class="pl-title">Prelude in D Major</span>
-            <span class="pl-artist">Chad Lawson</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=hjGA3aAjf70">
-          <span class="pl-num">19</span>
-          <span class="pl-info">
-            <span class="pl-title">Fracture</span>
-            <span class="pl-artist">Stephan Moccio</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-        <a class="pl-row" href="https://music.youtube.com/watch?v=7maJOI3QMu0">
-          <span class="pl-num">20</span>
-          <span class="pl-info">
-            <span class="pl-title">River Flows In You</span>
-            <span class="pl-artist">Yiruma</span>
-          </span>
-          <span class="pl-play">▶ YouTube Music</span>
-        </a>
-      </div>
     </section>
 
     <!-- Editorial Empty State (FOOD, SNS NOTES) -->
@@ -2013,17 +1785,6 @@ DMs are open.</p>
           { src: 'img/seattle-1998-11.jpg', cap: '11 · belltown intersection, 1998' }
         ]
       },
-      {
-        id: 'piano-playlist',
-        cat: 'PLAYLISTS',
-        title: '20 Calm Piano Tracks for Late Nights',
-        date: '2026.12 · CURATION',
-        cover: 'img/piano-tall.jpg',
-        note: 'Twenty quiet piano and neoclassical pieces in the key of Jeremy Blake and Franz Gordon — a list to leave playing while you work, or on a drive after dark.',
-        photos: [
-          { src: 'img/piano-tall.jpg', cap: '20-TRACK LIST · STORY' }
-        ]
-      }
     ];
 
     const CLIPS = [
@@ -2121,7 +1882,7 @@ DMs are open.</p>
         return;
       }
       albumGrid.innerHTML = items.map(album => {
-        const meta = album.id === 'piano-playlist' ? '20 TRACKS' : album.photos.length + ' PHOTOS';
+        const meta = album.photos.length + ' PHOTOS';
         return `
           <button class="album-card" data-id="${album.id}">
             <div class="album-thumb-wrap">
@@ -2145,7 +1906,6 @@ DMs are open.</p>
       detailTag.textContent = `${album.cat} · ${album.date}`;
       document.getElementById('detailTitle').textContent = album.title;
       document.getElementById('detailNote').textContent = album.note;
-      document.getElementById('playlistExtra').hidden = (album.id !== 'piano-playlist');
 
       currentPhotos = album.photos;
       albumGrid.style.display = 'none';
