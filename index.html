@@ -2974,7 +2974,7 @@ DMs are open.</p>
       const HERO_X = 120;
       const HERO_W = 90, HERO_H = 120, DUCK_H = 74;
 
-      const GRAV = 2750, JUMP_V = -1030;
+      const GRAV = 2750, JUMP_V = 1030;
       const BASE_SPEED = 430, MAX_SPEED = 950;
       const NIGHT_EVERY = 500;
 
@@ -3057,9 +3057,9 @@ DMs are open.</p>
         [4, 3, 10, 1, 'b'],
         [4, 4, 10, 1, 'B'],
         [4, 5, 10, 5, 's'],
-        [14, 6, 2, 3, 'S'],
+        [13, 7, 1, 2, 'S'],
         [11, 6, 2, 2, 'e'],
-        [9, 9, 2, 1, 'e'],
+        [10, 9, 2, 1, 'e'],
         [4, 9, 2, 1, 'S'],
         [7, 10, 4, 1, 'S'],
         [2, 11, 2, 4, 'h'],
@@ -3356,7 +3356,7 @@ DMs are open.</p>
 
       function setDuck(on) {
         duckHeld = on;
-        if (on && hero.air && state === 'running') hero.vy += 420;
+        if (on && hero.air && state === 'running') hero.vy -= 520;
         hero.duck = on && !hero.air;
       }
 
@@ -3412,7 +3412,7 @@ DMs are open.</p>
         }
 
         if (hero.air) {
-          hero.vy += GRAV * dt;
+          hero.vy -= GRAV * dt;
           hero.y += hero.vy * dt;
           if (hero.y <= 0) {
             hero.y = 0;
