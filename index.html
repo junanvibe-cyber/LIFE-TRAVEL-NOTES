@@ -764,6 +764,230 @@
       pointer-events: none;
     }
 
+    /* CLIPS · vertical reels */
+    .clips-view {
+      display: none;
+    }
+
+    .clips-view.open {
+      display: block;
+    }
+
+    .clips-head {
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--fg);
+      margin-bottom: 24px;
+    }
+
+    .clips-kicker {
+      margin: 0 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .clips-title {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 7.4vw, 50px);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .clips-note {
+      margin: 0;
+      max-width: 430px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .clips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 18px;
+    }
+
+    .clip-card {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .clip-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .clip-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.32s ease;
+    }
+
+    .clip-card:hover .clip-thumb img {
+      transform: scale(1.03);
+    }
+
+    .clip-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 46px;
+      height: 46px;
+      margin: -23px 0 0 -23px;
+      border-radius: 50%;
+      background: rgba(17, 17, 17, 0.5);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s, transform 0.18s;
+    }
+
+    .clip-play::before {
+      content: "";
+      display: block;
+      width: 0;
+      height: 0;
+      margin-left: 3px;
+      border-left: 11px solid #ffffff;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+    }
+
+    .clip-card:hover .clip-play {
+      background: var(--red);
+      transform: scale(1.06);
+    }
+
+    .clip-index {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(17, 17, 17, 0.85);
+      color: #ffffff;
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+    }
+
+    .clip-title {
+      margin: 9px 0 3px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+    }
+
+    .clip-meta {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 680px) {
+      .clips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+      }
+      .clip-play {
+        width: 38px;
+        height: 38px;
+        margin: -19px 0 0 -19px;
+      }
+      .clip-play::before {
+        border-left-width: 9px;
+        border-top-width: 6px;
+        border-bottom-width: 6px;
+      }
+      .clip-title {
+        font-size: 13px;
+      }
+    }
+
+    /* CLIPS · video lightbox */
+    .clip-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.94);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .clip-modal.open {
+      display: flex;
+    }
+
+    .clip-modal-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-height: 100%;
+    }
+
+    .clip-modal video {
+      display: block;
+      width: auto;
+      max-width: min(92vw, 400px);
+      max-height: 78vh;
+      background: #000000;
+    }
+
+    .clip-modal-caption {
+      color: #ffffff;
+      text-align: center;
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .clip-modal-caption strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-transform: none;
+      color: #ffffff;
+    }
+
+    .clip-close {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      right: 16px;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 32px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+
     /* Lightbox */
     .lightbox {
       display: none;
@@ -860,6 +1084,7 @@
       <button class="nav-btn" data-filter="FOOD">FOOD</button>
       <button class="nav-btn" data-filter="SNS NOTES">SNS NOTES</button>
       <button class="nav-btn" data-filter="PLAYLISTS">PLAYLISTS</button>
+      <button class="nav-btn" data-filter="CLIPS">CLIPS</button>
       <button class="nav-btn" data-filter="PLAY">PLAY</button>
       <button class="nav-btn" data-filter="ABOUT">ABOUT</button>
     </nav>
@@ -1093,6 +1318,16 @@
       </div>
     </section>
 
+    <!-- CLIPS · vertical reels -->
+    <section class="clips-view" id="clipsView">
+      <div class="clips-head">
+        <p class="clips-kicker">Clips · No. 01</p>
+        <h1 class="clips-title">Clips</h1>
+        <p class="clips-note">Six short vertical cuts from 2023 — street corners, a warm-up, a rooftop kick. Tap one to play.</p>
+      </div>
+      <div class="clips-grid" id="clipsGrid"></div>
+    </section>
+
     <!-- About View -->
     <section class="about-view" id="aboutView">
       <h2>@junanvibe · Seoul</h2>
@@ -1119,6 +1354,15 @@ DMs are open.</p>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
     <img id="lbImg" src="" alt="" />
     <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <!-- CLIPS · video lightbox -->
+  <div class="clip-modal" id="clipModal">
+    <button class="clip-close" id="clipClose" aria-label="Close">×</button>
+    <div class="clip-modal-inner">
+      <video id="clipVideo" controls playsinline autoplay loop preload="metadata"></video>
+      <div class="clip-modal-caption" id="clipCaption"></div>
+    </div>
   </div>
 
   <script>
@@ -1569,6 +1813,15 @@ DMs are open.</p>
       }
     ];
 
+    const CLIPS = [
+      { src: 'video/clip-01-figaro.mp4', poster: 'img/clip-01-poster.jpg', title: 'Tiny Figaro · Street', meta: '2023 · SEOUL · 0:06' },
+      { src: 'video/clip-02-studio-fit.mp4', poster: 'img/clip-02-poster.jpg', title: 'Studio Warm-Up', meta: '2023 · SEOUL · 0:03' },
+      { src: 'video/clip-03-christmas.mp4', poster: 'img/clip-03-poster.jpg', title: 'Happy Christmas', meta: '2023.12 · SEOUL · 0:06' },
+      { src: 'video/clip-04-blue-can.mp4', poster: 'img/clip-04-poster.jpg', title: 'Blue Can Bit', meta: '2023 · SEOUL · 0:05' },
+      { src: 'video/clip-05-back-kick.mp4', poster: 'img/clip-05-poster.jpg', title: 'Back Kick Meme', meta: '2023.03 · ARCHIVE · 0:05' },
+      { src: 'video/clip-06-rooftop-kick.mp4', poster: 'img/clip-06-poster.jpg', title: 'Rooftop Kick', meta: '2023.04 · SEOUL · 0:04' }
+    ];
+
     const albumGrid = document.getElementById('albumGrid');
     const detailView = document.getElementById('detailView');
     const aboutView = document.getElementById('aboutView');
@@ -1579,6 +1832,11 @@ DMs are open.</p>
     const detailTag = document.getElementById('detailTag');
     const masonryGrid = document.getElementById('masonryGrid');
     const navBtns = document.querySelectorAll('.nav-btn');
+    const clipsView = document.getElementById('clipsView');
+    const clipsGrid = document.getElementById('clipsGrid');
+    const clipModal = document.getElementById('clipModal');
+    const clipVideo = document.getElementById('clipVideo');
+    const clipCaption = document.getElementById('clipCaption');
 
     const EMPTY_COPY = {
       'FOOD': {
@@ -1615,6 +1873,8 @@ DMs are open.</p>
       detailView.classList.remove('open');
       aboutView.classList.remove('open');
       emptyState.classList.remove('open');
+      clipsView.classList.remove('open');
+      closeClip();
       albumGrid.style.display = '';
 
       if (filter === 'PLAY') {
@@ -1624,6 +1884,12 @@ DMs are open.</p>
       }
 
       BB.leave();
+
+      if (filter === 'CLIPS') {
+        albumGrid.style.display = 'none';
+        clipsView.classList.add('open');
+        return;
+      }
 
       if (filter === 'ABOUT') {
         albumGrid.style.display = 'none';
@@ -1711,6 +1977,56 @@ DMs are open.</p>
       if (e.key === 'Escape') lightbox.classList.remove('open');
       if (e.key === 'ArrowLeft') stepLightbox(-1);
       if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    /* ================= CLIPS · vertical reels ================= */
+    clipsGrid.innerHTML = CLIPS.map((clip, i) => `
+        <button class="clip-card" data-clip="${i}" aria-label="Play ${clip.title}">
+          <div class="clip-thumb">
+            <img src="${clip.poster}" alt="${clip.title}" loading="lazy" />
+            <span class="clip-index">${String(i + 1).padStart(2, '0')}</span>
+            <span class="clip-play" aria-hidden="true"></span>
+          </div>
+          <div class="clip-title">${clip.title}</div>
+          <div class="clip-meta">${clip.meta}</div>
+        </button>
+      `).join('');
+
+    let currentClip = -1;
+
+    function openClip(idx) {
+      const clip = CLIPS[idx];
+      if (!clip) return;
+      currentClip = idx;
+      clipCaption.innerHTML = `<strong>${clip.title}</strong>${clip.meta}`;
+      clipVideo.poster = clip.poster;
+      clipVideo.src = clip.src;
+      clipModal.classList.add('open');
+      const playing = clipVideo.play();
+      if (playing && playing.catch) playing.catch(() => {});
+    }
+
+    function closeClip() {
+      if (currentClip < 0 && !clipModal.classList.contains('open')) return;
+      currentClip = -1;
+      clipVideo.pause();
+      clipVideo.removeAttribute('src');
+      clipVideo.load();
+      clipModal.classList.remove('open');
+    }
+
+    clipsGrid.querySelectorAll('.clip-card').forEach(card => {
+      card.addEventListener('click', () => openClip(Number(card.dataset.clip)));
+    });
+
+    document.getElementById('clipClose').addEventListener('click', closeClip);
+
+    clipModal.addEventListener('click', (e) => {
+      if (e.target === clipModal) closeClip();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && clipModal.classList.contains('open')) closeClip();
     });
 
     document.getElementById('backBtn').addEventListener('click', () => {
