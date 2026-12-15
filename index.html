@@ -2976,7 +2976,7 @@ DMs are open.</p>
 
       const GRAV = 2750, JUMP_V = 1030;
       const BASE_SPEED = 430, MAX_SPEED = 950;
-      const NIGHT_EVERY = 40;
+      const NIGHT_EVERY = 8;
 
       const KEY_BEST = 'junanvibe.jr.best';
       const KEY_SOUND = 'junanvibe.jr.sound';
@@ -3115,7 +3115,7 @@ DMs are open.</p>
 
       function drawHero(pal) {
         const feet = groundY - hero.y;
-        if (hero.duck && !hero.air) {
+        if (true) {
           block(DUCK_BODY, HERO_X, feet - ART_DUCK_H * AP, pal);
           return;
         }
