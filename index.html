@@ -1467,7 +1467,7 @@
             <div>
               <p class="ov-kicker" id="jrOvKicker">Play · No. 02</p>
               <h2 class="ov-title" id="jrOvTitle">Junan<br />Run</h2>
-              <p class="ov-note" id="jrOvNote">Jump the cameras and tripods, duck under the drones. Space or tap to jump.</p>
+              <p class="ov-note" id="jrOvNote">Jump the cameras and film, duck under the hanging drones. Space or tap to jump.</p>
               <button class="ov-btn" id="jrStartBtn">Start</button>
             </div>
           </div>
@@ -2989,12 +2989,18 @@ DMs are open.</p>
       const KEY_BEST = 'junanvibe.jr.best';
       const KEY_SOUND = 'junanvibe.jr.sound';
 
+      /* the last tap of a run lands right as the hero dies — keep the run dead a moment
+         so the final score stays readable instead of restarting instantly */
+      const OVER_LOCK_MS = 700;
+      const OVER_BTN_MS = 250;
+
       const ACCENT = '#e60000';
       const DAY = { bg: '#f7f7f7', ink: '#2f2f2f', soft: '#d5d5d5', far: '#e8e8e8' };
       const NIGHT = { bg: '#151515', ink: '#ededed', soft: '#4a4a4a', far: '#242424' };
 
       /* --- state --- */
       let state = 'ready';
+      let overAt = 0;
       let score = 0, best = 0, soundOn = true, speed = BASE_SPEED, dist = 0;
       let hero = { y: 0, vy: 0, air: false, duck: false };
       let duckHeld = false;
@@ -3143,7 +3149,11 @@ DMs are open.</p>
       }
 
       function makeDrone() {
-        return { type: 'drone', x: W + 30, w: 56, h: 26, above: 86 + Math.random() * 18, ph: Math.random() * 6.283 };
+        /* Mid-height gimbal drone: hangs low enough that the standing hero collides,
+           and its top sits above the jump apex (JUMP_V^2 / 2 / GRAV = ~193 units), so it
+           cannot be jumped over at all — the only way past is ducking under it.
+           Ducked head clears the underside (above = 100..108 >= duck top 74 + margin). */
+        return { type: 'drone', x: W + 30, w: 56, h: 100, above: 100 + Math.random() * 8, ph: Math.random() * 6.283 };
       }
 
       function drawObstacle(o, pal) {
@@ -3181,7 +3191,7 @@ DMs are open.</p>
           return;
         }
 
-        /* drone */
+        /* drone: rotor body on top, a gimbal camera hanging on a tether below it */
         const spin = Math.floor(clock * 18) % 2;
         ctx.fillRect(x + (spin ? 1 : 0), top, 17, 2);
         ctx.fillRect(x + (spin ? 39 : 38), top, 17, 2);
@@ -3197,6 +3207,22 @@ DMs are open.</p>
         if (Math.floor(clock * 5) % 2) {
           ctx.fillStyle = ACCENT;
           ctx.fillRect(x + 35, top + 8, 3, 3);
+        }
+
+        const camTop = bottom - 28;
+        ctx.fillStyle = pal.ink;
+        ctx.fillRect(x + 25, top + 26, 6, Math.max(0, camTop - top - 29));
+        ctx.fillRect(x + 21, camTop, 14, 7);
+        ctx.fillRect(x + 11, camTop + 6, 34, 14);
+        ctx.fillRect(x + 4, camTop + 9, 8, 8);
+        ctx.fillRect(x + 22, camTop + 20, 12, 6);
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(x + 19, camTop + 9, 18, 7);
+        ctx.fillStyle = pal.ink;
+        ctx.fillRect(x + 23, camTop + 11, 10, 3);
+        if (Math.floor(clock * 6) % 2) {
+          ctx.fillStyle = ACCENT;
+          ctx.fillRect(x + 36, camTop + 9, 4, 4);
         }
       }
 
@@ -3499,6 +3525,7 @@ DMs are open.</p>
 
       function die() {
         state = 'over';
+        overAt = performance.now();
         stopLoop();
         duckHeld = false;
         hero.duck = false;
@@ -3534,10 +3561,17 @@ DMs are open.</p>
         startLoop();
       }
 
-      function primaryAction() {
+      function overLocked(ms) {
+        return state === 'over' && performance.now() - overAt < ms;
+      }
+
+      function primaryAction(lockMs) {
         if (state === 'running') pause();
         else if (state === 'paused') resume();
-        else startGame();
+        else if (state === 'over') {
+          if (overLocked(lockMs === undefined ? OVER_LOCK_MS : lockMs)) return;
+          startGame();
+        } else startGame();
       }
 
       function showReady() {
@@ -3553,7 +3587,7 @@ DMs are open.</p>
         flash = 0;
         buildScenery();
         hud();
-        showOverlay('Play · No. 02', 'Junan<br />Run', 'Space or tap to jump, hold down to duck. Cameras, tripods, film and drones ahead.', 'Start');
+        showOverlay('Play · No. 02', 'Junan<br />Run', 'Space or tap to jump, hold down to duck. Jump the cameras and film — the hanging drones must be ducked.', 'Start');
         fitCanvas();
       }
 
@@ -3573,7 +3607,7 @@ DMs are open.</p>
 
       ovBtn.addEventListener('click', function () {
         audio();
-        primaryAction();
+        primaryAction(OVER_BTN_MS);
         ovBtn.blur();
       });
 
@@ -3627,7 +3661,11 @@ DMs are open.</p>
           e.preventDefault();
           audio();
           if (state === 'running') jump();
-          else if (state === 'over' || state === 'ready') startGame();
+          else if (state === 'over') {
+            if (e.repeat) return;   /* fresh press only, and never inside the death lock */
+            primaryAction();
+          }
+          else if (state === 'ready') startGame();
           else if (state === 'paused') resume();
           return;
         }
